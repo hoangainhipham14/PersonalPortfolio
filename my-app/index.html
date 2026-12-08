@@ -9,7 +9,17 @@
             content="Nhi Pham is a Technical Lead and full stack developer with 3+ years building web platforms and AI-powered products with React, Node.js, TypeScript and AWS."
         />
         <meta name="author" content="Nhi Pham" />
-        <meta name="theme-color" content="#fefcf2" />
+        <meta name="theme-color" content="#fefcf2" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#12152a" media="(prefers-color-scheme: dark)" />
+        <script>
+            // Apply a saved theme before first paint to avoid a flash of the wrong theme.
+            try {
+                var saved = localStorage.getItem("theme");
+                if (saved === "light" || saved === "dark") {
+                    document.documentElement.dataset.theme = saved;
+                }
+            } catch (e) {}
+        </script>
 
         <!-- Open Graph / social previews -->
         <meta property="og:type" content="website" />

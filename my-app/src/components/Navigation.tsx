@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { NAV_LINKS } from "../data/navigation";
 import profile from "../data/profile";
+import ThemeToggle from "./ThemeToggle";
 
 const Navigation = () => {
     const [open, setOpen] = useState(false);
@@ -29,6 +30,7 @@ const Navigation = () => {
                             ))}
                         </ul>
                     </nav>
+                    <ThemeToggle />
                     <button
                         type="button"
                         className="nav-toggle"

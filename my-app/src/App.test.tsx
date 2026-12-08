@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import App from "./App";
 import projects from "./data/projects";
@@ -53,6 +54,25 @@ describe("project page", () => {
     it("shows a 404 for an unknown project", () => {
         renderAt("/project/does-not-exist");
         expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();
+    });
+});
+
+describe("theme toggle", () => {
+    afterEach(() => {
+        delete document.documentElement.dataset.theme;
+        localStorage.clear();
+    });
+
+    it("switches theme and remembers the choice", async () => {
+        renderAt("/");
+        const toLight = screen.queryByRole("button", { name: "Switch to light theme" });
+        const button = toLight ?? screen.getByRole("button", { name: "Switch to dark theme" });
+        const expected = toLight ? "light" : "dark";
+
+        await userEvent.click(button);
+
+        expect(document.documentElement.dataset.theme).toBe(expected);
+        expect(localStorage.getItem("theme")).toBe(expected);
     });
 });
 

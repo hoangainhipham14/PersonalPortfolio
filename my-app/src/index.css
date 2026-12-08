@@ -67,6 +67,58 @@
     --header-height: 4.25rem;
 }
 
+/* Dark theme: applied when the visitor picks it, or when their system prefers
+   dark and they haven't picked light. Keep both blocks in sync. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --clr-bg: #12152a;
+    --clr-dot: #262b47;
+    --clr-header-bg: rgba(18, 21, 42, 0.85);
+    --clr-surface: rgba(30, 35, 64, 0.72);
+    --clr-surface-solid: #1c2140;
+    --clr-hover: #262d52;
+    --clr-border: #2f3760;
+    --clr-text: #e6e8f4;
+    --clr-text-soft: #c5cae3;
+    --clr-text-muted: #9aa1bf;
+    --clr-accent: #94a3f0;
+    --clr-accent-strong: #b9c3f6;
+    --clr-on-accent: #12152a;
+    --clr-input-bg: #171b35;
+    --clr-input-border: #3a4370;
+    --clr-focus-ring: rgba(148, 163, 240, 0.3);
+    --clr-success: #5cc98a;
+    --clr-error: #f08a80;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --clr-bg: #12152a;
+        --clr-dot: #262b47;
+        --clr-header-bg: rgba(18, 21, 42, 0.85);
+        --clr-surface: rgba(30, 35, 64, 0.72);
+        --clr-surface-solid: #1c2140;
+        --clr-hover: #262d52;
+        --clr-border: #2f3760;
+        --clr-text: #e6e8f4;
+        --clr-text-soft: #c5cae3;
+        --clr-text-muted: #9aa1bf;
+        --clr-accent: #94a3f0;
+        --clr-accent-strong: #b9c3f6;
+        --clr-on-accent: #12152a;
+        --clr-input-bg: #171b35;
+        --clr-input-border: #3a4370;
+        --clr-focus-ring: rgba(148, 163, 240, 0.3);
+        --clr-success: #5cc98a;
+        --clr-error: #f08a80;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+}
+
 /* ==========================================================================
    Reset
    ========================================================================== */
@@ -481,6 +533,26 @@ main:focus {
     display: flex;
     align-items: center;
     gap: var(--size-300);
+}
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--clr-border);
+    border-radius: 50%;
+    background: var(--clr-surface);
+    color: var(--clr-text);
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+.theme-toggle:hover {
+    background: var(--clr-hover);
+    color: var(--clr-accent);
 }
 
 .nav-toggle {
