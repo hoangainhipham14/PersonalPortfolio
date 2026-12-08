@@ -44,6 +44,28 @@ export interface Language {
     detail: string;
 }
 
+/** Sets the node's colour and legend entry in architecture diagrams. */
+export type NodeKind = "client" | "service" | "data" | "ai" | "external";
+
+export interface ArchNode {
+    id: string;
+    label: string;
+    sub?: string;
+    kind: NodeKind;
+}
+
+export interface ArchEdge {
+    from: string;
+    to: string;
+    label?: string;
+}
+
+export interface Architecture {
+    /** Columns from left to right (rows from top to bottom on mobile). */
+    layers: ArchNode[][];
+    edges: ArchEdge[];
+}
+
 export type ProjectCategory = "work" | "personal";
 
 export interface Project {
@@ -67,4 +89,5 @@ export interface Project {
     challenge?: string[];
     solution?: string[];
     highlights: string[];
+    architecture?: Architecture;
 }

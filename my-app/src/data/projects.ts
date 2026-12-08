@@ -3,6 +3,8 @@ import type { Project } from "../types";
 
 // Every project shown on the home page and at /project/:slug comes from here.
 // The fields are documented on the Project type in src/types.ts.
+// In architecture diagrams, keep labels under ~20 characters, subs under ~24
+// and edge labels under ~10 so they fit.
 
 const projects: Project[] = [
     // ---- Professional work (from CV) ---------------------------------------
@@ -18,6 +20,26 @@ const projects: Project[] = [
         tech: ["React", "Node.js", "TypeScript", "LLM integration", "Prompt engineering"],
         image: null,
         coverLabel: "AI · Quotes",
+        architecture: {
+            layers: [
+                [
+                    {
+                        id: "inquiries",
+                        label: "Customer inquiries",
+                        sub: "Incoming requests",
+                        kind: "external",
+                    },
+                    { id: "web", label: "React web app", sub: "TypeScript", kind: "client" },
+                ],
+                [{ id: "api", label: "Node.js API", sub: "TypeScript", kind: "service" }],
+                [{ id: "llm", label: "LLM API", sub: "Prompt-engineered", kind: "ai" }],
+            ],
+            edges: [
+                { from: "inquiries", to: "api", label: "inquiries" },
+                { from: "web", to: "api" },
+                { from: "api", to: "llm", label: "prompts" },
+            ],
+        },
         overview: [
             "An internal system that turns incoming customer inquiries into quotations. Large language models extract the relevant information from each inquiry and drive quotation generation, so the team spends far less time on repetitive manual work.",
         ],
@@ -45,6 +67,35 @@ const projects: Project[] = [
         tech: ["React", "NestJS", "PostgreSQL", "Redis", "BullMQ", "MinIO", "LLM integration"],
         image: null,
         coverLabel: "AI · HR",
+        architecture: {
+            layers: [
+                [{ id: "web", label: "React web app", kind: "client" }],
+                [{ id: "api", label: "NestJS API", sub: "TypeScript", kind: "service" }],
+                [
+                    { id: "db", label: "PostgreSQL", sub: "Application data", kind: "data" },
+                    { id: "queue", label: "Redis + BullMQ", sub: "Job queue", kind: "data" },
+                    { id: "files", label: "MinIO", sub: "File storage", kind: "data" },
+                ],
+                [
+                    {
+                        id: "workers",
+                        label: "Background workers",
+                        sub: "Async processing",
+                        kind: "service",
+                    },
+                ],
+                [{ id: "llm", label: "LLM API", sub: "Match · analyse · score", kind: "ai" }],
+            ],
+            edges: [
+                { from: "web", to: "api" },
+                { from: "api", to: "db" },
+                { from: "api", to: "queue", label: "enqueue" },
+                { from: "api", to: "files" },
+                { from: "queue", to: "workers", label: "jobs" },
+                { from: "workers", to: "llm" },
+                { from: "workers", to: "db", label: "results" },
+            ],
+        },
         overview: [
             "An HR management system that uses AI to evaluate candidates: it extracts information from candidate data, matches candidates to jobs, analyses their suitability and scores them.",
         ],
@@ -73,6 +124,45 @@ const projects: Project[] = [
         tech: ["React", "Node.js", "Express", "SQL", "AWS", "Slack API"],
         image: null,
         coverLabel: "Fleet · Ops",
+        architecture: {
+            layers: [
+                [
+                    {
+                        id: "apps",
+                        label: "React web apps",
+                        sub: "Fleet · Logistics · Ops",
+                        kind: "client",
+                    },
+                ],
+                [
+                    { id: "api", label: "Express API", sub: "Node.js", kind: "service" },
+                    {
+                        id: "aws",
+                        label: "AWS services",
+                        sub: "Drone & logistics data",
+                        kind: "external",
+                    },
+                ],
+                [
+                    { id: "db", label: "SQL database", kind: "data" },
+                    {
+                        id: "cloudwatch",
+                        label: "AWS CloudWatch",
+                        sub: "Monitoring",
+                        kind: "external",
+                    },
+                    { id: "reports", label: "Reporting tools", sub: "Automated", kind: "service" },
+                ],
+                [{ id: "slack", label: "Slack", sub: "Alerts & reports", kind: "external" }],
+            ],
+            edges: [
+                { from: "apps", to: "api" },
+                { from: "api", to: "db" },
+                { from: "api", to: "cloudwatch", label: "logs" },
+                { from: "aws", to: "reports" },
+                { from: "reports", to: "slack", label: "Slack API" },
+            ],
+        },
         overview: [
             "Swoop Aero runs drone logistics operations. I designed and developed the web applications the team used to manage the fleet, coordinate logistics and run day-to-day operations.",
         ],

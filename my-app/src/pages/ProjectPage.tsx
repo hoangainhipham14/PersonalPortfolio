@@ -7,7 +7,9 @@ import {
     faBookOpen,
     faPuzzlePiece,
     faLightbulb,
+    faDiagramProject,
 } from "@fortawesome/free-solid-svg-icons";
+import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import projects, { getProjectBySlug, projectMeta } from "../data/projects";
 import profile from "../data/profile";
 import ProjectCover from "../components/ProjectCover";
@@ -64,6 +66,19 @@ const ProjectPage = () => {
             </header>
 
             {project.image && <ProjectCover project={project} className="case-study__cover" />}
+
+            {project.architecture && (
+                <section className="flow" aria-labelledby="architecture-heading">
+                    <h2 id="architecture-heading" className="heading-3 icon-heading">
+                        <FontAwesomeIcon icon={faDiagramProject} className="accent" />
+                        Architecture
+                    </h2>
+                    <ArchitectureDiagram
+                        architecture={project.architecture}
+                        title={project.title}
+                    />
+                </section>
+            )}
 
             <div className="case-study__grid">
                 <div className="flow-large">

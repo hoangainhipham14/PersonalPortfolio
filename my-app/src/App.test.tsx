@@ -57,6 +57,32 @@ describe("project page", () => {
     });
 });
 
+describe("architecture diagrams", () => {
+    const withDiagrams = projects.flatMap((project) =>
+        project.architecture ? [{ ...project, architecture: project.architecture }] : []
+    );
+
+    it("only connect nodes that exist, with unique ids", () => {
+        for (const project of withDiagrams) {
+            const ids = project.architecture.layers.flat().map((node) => node.id);
+            expect(new Set(ids).size).toBe(ids.length);
+            for (const edge of project.architecture.edges) {
+                expect(ids, `${project.slug}: ${edge.from}`).toContain(edge.from);
+                expect(ids, `${project.slug}: ${edge.to}`).toContain(edge.to);
+            }
+        }
+    });
+
+    it.each(withDiagrams)("renders for $slug with a screen-reader description", (project) => {
+        renderAt(`/project/${project.slug}`);
+        expect(screen.getByRole("heading", { name: "Architecture" })).toBeInTheDocument();
+        const list = screen.getByRole("list", {
+            name: `${project.title} architecture connections`,
+        });
+        expect(list.children).toHaveLength(project.architecture.edges.length);
+    });
+});
+
 describe("theme toggle", () => {
     afterEach(() => {
         delete document.documentElement.dataset.theme;
